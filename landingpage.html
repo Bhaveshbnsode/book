@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="mr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>डिजिटल मार्केटिंग मास्टरी | Premium E-Book</title>
+
+    <!-- Premium Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Poppins:wght@400;600;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #E65100;
+            --primary-glow: rgba(230, 81, 0, 0.4);
+            --accent: #FFB300;
+            --success: #00C853;
+            --bg-body: #0F0D0D;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --text-main: #FFFFFF;
+            --text-muted: #B0B0B0;
+            --border: rgba(255, 255, 255, 0.1);
+            --glass: blur(15px);
+            --radius: 24px;
+        }
+
+        [data-theme="light"] {
+            --bg-body: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-body);
+            color: var(--text-main);
+            transition: 0.3s;
+            overflow-x: hidden;
+        }
+
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            z-index: 9999;
+            width: 0%;
+        }
+
+        .urgency-header {
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            z-index: 1000;
+            position: relative;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--bg-body);
+            backdrop-filter: var(--glass);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 5000;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .hero {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 7vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .ebook-mockup {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            margin: 40px 0;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .ba-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .ba-card {
+            padding: 30px;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .before {
+            background: rgba(255, 0, 0, 0.05);
+            border: 1px solid rgba(255, 0, 0, 0.2);
+        }
+
+        .after {
+            background: rgba(0, 200, 83, 0.05);
+            border: 1px solid rgba(0, 200, 83, 0.2);
+        }
+
+        .order-summary {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px dashed var(--primary);
+            max-width: 500px;
+            margin: 40px auto;
+            text-align: left;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            margin-bottom: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .faq-btn {
+            width: 100%;
+            padding: 20px;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .faq-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.3s ease-out;
+            color: var(--text-muted);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateX(-150%);
+            transition: 0.5s;
+            z-index: 4000;
+        }
+
+        .toast.active {
+            transform: translateX(0);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--bg-body);
+            padding: 40px;
+            border-radius: 30px;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--bg-body);
+            border-top: 1px solid var(--border);
+            display: none;
+            justify-content: space-around;
+            padding: 15px;
+            z-index: 5000;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- WhatsApp Chatbot --- */
+        #wp-chatbot {
+            position: fixed;
+            bottom: 85px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        #wp-button {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: #25d366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        #wp-button img {
+            width: 32px;
+        }
+
+        .wp-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(37, 211, 102, 0.4);
+            animation: pulse-ring 2s infinite;
+        }
+
+        #wp-notify {
+            position: absolute;
+            right: 80px;
+            bottom: 15px;
+            background: white;
+            color: #111;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            white-space: nowrap;
+            animation: bounce 2s infinite;
+            border: 1px solid var(--border);
+        }
+
+        #wp-popup {
+            width: 300px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            margin-bottom: 15px;
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s ease;
+        }
+
+        #wp-popup.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .wp-header {
+            background: #075e54;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .wp-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .wp-body {
+            background: #e5ddd5;
+            padding: 15px;
+        }
+
+        .wp-message {
+            background: white;
+            padding: 12px;
+            border-radius: 0 12px 12px 12px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .wp-quick-btns {
+            display: flex;
+            gap: 5px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .wp-quick-btns button {
+            border: none;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .wp-footer {
+            padding: 12px;
+            background: white;
+        }
+
+        .wp-footer a {
+            display: block;
+            text-align: center;
+            background: #25d366;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-nav {
+                display: flex;
+            }
+
+            .ba-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 40px;
+            }
+
+            #wp-notify {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="scroll-progress"></div>
+    <div class="urgency-header">🔥 मर्यादित काळासाठी ५०% ऑफ! वेळ शिल्लक: <span id="timer">09:59</span></div>
+
+    <header>
+        <div class="logo">डिजिटल मार्केटिंग मास्टरी</div>
+        <nav>
+            <a href="#benefits">Benefits</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <button onclick="toggleTheme()"
+                style="background:none; border:none; color:var(--text-main); cursor:pointer; font-size:1.2rem;">🌓</button>
+        </nav>
+    </header>
+
+    <section class="hero reveal">
+        <h1>तुमच्या व्यवसायाला <span style="color: var(--primary);">डिजिटल ब्रँड</span> बनवा!</h1>
+        <p>मराठीत पहिल्यांदाच! १० दिवसात रिझल्ट देणाऱ्या मार्केटिंग स्ट्रॅटेजीज.</p>
+        <div style="margin: 30px 0;">
+            <span style="text-decoration: line-through; opacity: 0.5; font-size: 1.5rem;">₹399</span>
+            <span style="font-size: 3.5rem; font-weight: 900; color: var(--primary); margin-left: 15px;">₹199</span>
+        </div>
+        <a href="#pricing" class="btn btn-primary">🚀 Get Instant Access - ₹199</a>
+        <br>
+        <img src="book pic.jpeg" class="ebook-mockup">
+    </section>
+
+    <section id="benefits" class="section reveal">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px;">तुम्ही काय शिकाल? 📚</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Instagram Growth</h3>
+                <p style="color: var(--text-muted); margin-top: 10px;">फॉलोअर्सचे ग्राहकात रूपांतर करण्याचे गुपितं.</p>
+            </div>
+            <div class="card">
+                <h3>Facebook Ads</h3>
+                <p style="color: var(--text-muted); margin-top: 10px;">कमी बजेटमध्ये जास्तीत जास्त सेल्स मिळवा.</p>
+            </div>
+            <div class="card">
+                <h3>WhatsApp Mastery</h3>
+                <p style="color: var(--text-muted); margin-top: 10px;">तुमच्या फोनला सेल्स मशीन बनवा.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reveal">
+        <h2 style="font-size: 2.5rem; margin-bottom: 40px;">तुमचे परिवर्तन पहा!</h2>
+        <div class="ba-grid">
+            <div class="ba-card before">
+                <h3 style="color: #ff4d4d; margin-bottom: 15px;">आधी (Problems)</h3>
+                <p>❌ ग्राहक शोधणे कठीण <br> ❌ मार्केटिंगवर खर्च वाया <br> ❌ सोशल मीडियाचा वापर माहित नाही</p>
+            </div>
+            <div class="ba-card after">
+                <h3 style="color: var(--success); margin-bottom: 15px;">नंतर (Results)</h3>
+                <p>✅ दररोज नवीन लिड्स <br> ✅ व्यवसायाची ब्रँड व्हॅल्यू <br> ✅ आपोआप होणारी विक्री</p>
+            </div>
+        </div>
+        <div style="margin-top: 40px; max-width: 700px; margin-left: auto; margin-right: auto; position: relative;">
+            <video controls autoplay muted loop playsinline
+                style="width: 100%; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1px solid var(--border);">
+                <source src="vedio.mp4" type="video/mp4">
+                तुमचा ब्राउझर व्हिडिओ सपोर्ट करत नाही.
+            </video>
+        </div>
+    </section>
+
+    <section class="section reveal"
+        style="background: rgba(255, 255, 255, 0.02); border-radius: 40px; padding: 60px 0;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px; padding: 0 20px;">विद्यार्थ्यांचे अनुभव 💬</h2>
+        <p style="opacity: 0.7; margin-bottom: 40px; padding: 0 20px;">आमच्या विद्यार्थ्यांनी मिळवलेले यश पहा!</p>
+
+        <style>
+            .slider-wrapper {
+                display: flex;
+                gap: 20px;
+                overflow-x: auto;
+                padding: 10px 20px 30px;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .slider-wrapper::-webkit-scrollbar {
+                display: none;
+            }
+
+            .review-card {
+                flex: 0 0 300px;
+                scroll-snap-align: center;
+            }
+        </style>
+
+        <!-- Top Slider: Chats -->
+        <h3 style="text-align: left; padding: 0 20px; font-size: 1.1rem; color: var(--primary); margin-bottom: 10px;">💬
+            Chat Reviews</h3>
+        <div class="slider-wrapper">
+            <!-- Chat 1 -->
+            <div class="review-card"
+                style="background: #e5ddd5; padding: 15px; border-radius: 20px; text-align: left; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <div style="background: white; padding: 12px; border-radius: 0 12px 12px 12px; margin-bottom: 8px;">
+                    <p style="color: #333; font-size: 0.9rem; line-height: 1.4;">सर, तुमचं ई-बुक खरंच खूप भारी आहे! मी
+                        १० दिवसात माझ्या व्यवसायासाठी २० पेक्षा जास्त क्वालिटी लिड्स मिळवल्या. धन्यवाद! 🙏🔥</p>
+                    <span
+                        style="font-size: 0.65rem; color: #999; display: block; text-align: right; margin-top: 3px;">10:24
+                        AM ✓✓</span>
+                </div>
+                <div style="font-size: 0.75rem; color: #075e54; font-weight: 700; margin-left: 8px;">— राजेश कुलकर्णी
+                    (पुणे)</div>
+            </div>
+            <!-- Chat 2 -->
+            <div class="review-card"
+                style="background: #e5ddd5; padding: 15px; border-radius: 20px; text-align: left; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <div style="background: white; padding: 12px; border-radius: 0 12px 12px 12px; margin-bottom: 8px;">
+                    <p style="color: #333; font-size: 0.9rem; line-height: 1.4;">आधी वाटलं होतं की हे सगळं अवघड असेल, पण
+                        ई-बुक वाचल्यावर लक्षात आलं की किती सोपं आहे. फेसबुक ॲड्स आता मी स्वतः लावू शकतो. बेस्ट ई-बुक! 🚀
+                    </p>
+                    <span
+                        style="font-size: 0.65rem; color: #999; display: block; text-align: right; margin-top: 3px;">Yesterday
+                        ✓✓</span>
+                </div>
+                <div style="font-size: 0.75rem; color: #075e54; font-weight: 700; margin-left: 8px;">— निखिल कदम (मुंबई)
+                </div>
+            </div>
+            <!-- Chat 3 -->
+            <div class="review-card"
+                style="background: #e5ddd5; padding: 15px; border-radius: 20px; text-align: left; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <div style="background: white; padding: 12px; border-radius: 0 12px 12px 12px; margin-bottom: 8px;">
+                    <p style="color: #333; font-size: 0.9rem; line-height: 1.4;">मी घरबसल्या माझा छोटा केक बिझनेस
+                        वाढवण्यासाठी हे ई-बुक घेतलं. आता मला इन्स्टाग्रामवरून खूप ऑर्डर्स येत आहेत. खूप खूप थँक्यू! 🥰🎂
+                    </p>
+                    <span
+                        style="font-size: 0.65rem; color: #999; display: block; text-align: right; margin-top: 3px;">Today
+                        ✓✓</span>
+                </div>
+                <div style="font-size: 0.75rem; color: #075e54; font-weight: 700; margin-left: 8px;">— स्वप्नाली जाधव
+                    (छत्रपती संभाजीनगर)</div>
+            </div>
+            <!-- Chat 4 -->
+            <div class="review-card"
+                style="background: #e5ddd5; padding: 15px; border-radius: 20px; text-align: left; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <div style="background: white; padding: 12px; border-radius: 0 12px 12px 12px; margin-bottom: 8px;">
+                    <p style="color: #333; font-size: 0.9rem; line-height: 1.4;">Real Estate साठो लिड्स जेनरेट करणं इतकं
+                        स्वस्त असू शकतं हे मला स्वप्नात पण वाटलं नव्हतं. ₹५०० मध्ये १५ लिड्स मिळाल्या! अमेजिंग! 🏘️📈
+                    </p>
+                    <span
+                        style="font-size: 0.65rem; color: #999; display: block; text-align: right; margin-top: 3px;">2:45
+                        PM ✓✓</span>
+                </div>
+                <div style="font-size: 0.75rem; color: #075e54; font-weight: 700; margin-left: 8px;">— विकास माने
+                    (नाशिक)</div>
+            </div>
+            <!-- Chat 5 -->
+            <div class="review-card"
+                style="background: #e5ddd5; padding: 15px; border-radius: 20px; text-align: left; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <div style="background: white; padding: 12px; border-radius: 0 12px 12px 12px; margin-bottom: 8px;">
+                    <p style="color: #333; font-size: 0.9rem; line-height: 1.4;">मी एक विद्यार्थी आहे आणि मी हे ई-बुक
+                        वाचून आता फ्रीलान्सिंग सुरू केलं आहे. पहिल्याच महिन्यात मला २ क्लायंट्स मिळाले. थँक्यू सर! 🎓💻
+                    </p>
+                    <span
+                        style="font-size: 0.65rem; color: #999; display: block; text-align: right; margin-top: 3px;">Just
+                        now ✓✓</span>
+                </div>
+                <div style="font-size: 0.75rem; color: #075e54; font-weight: 700; margin-left: 8px;">— आदित्य मोरे
+                    (कोल्हापूर)</div>
+            </div>
+            <!-- Chat 6 -->
+            <div class="review-card"
+                style="background: #e5ddd5; padding: 15px; border-radius: 20px; text-align: left; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <div style="background: white; padding: 12px; border-radius: 0 12px 12px 12px; margin-bottom: 8px;">
+                    <p style="color: #333; font-size: 0.9rem; line-height: 1.4;">इन्स्टाग्राम रिल्स कशा व्हायरल करायच्या
+                        हे तुम्ही खूप सोप्या भाषेत सांगितलं आहे. माझी एक रील ५० हजार लोकांपर्यंत पोहोचली! 🤩🎥</p>
+                    <span
+                        style="font-size: 0.65rem; color: #999; display: block; text-align: right; margin-top: 3px;">8:12
+                        PM ✓✓</span>
+                </div>
+                <div style="font-size: 0.75rem; color: #075e54; font-weight: 700; margin-left: 8px;">— कोमल शिंदे
+                    (नागपूर)</div>
+            </div>
+            <!-- Chat 7 -->
+            <div class="review-card"
+                style="background: #e5ddd5; padding: 15px; border-radius: 20px; text-align: left; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <div style="background: white; padding: 12px; border-radius: 0 12px 12px 12px; margin-bottom: 8px;">
+                    <p style="color: #333; font-size: 0.9rem; line-height: 1.4;">माझ्या कपड्यांच्या दुकानाचा सेल या
+                        महिन्यात ४०% ने वाढला आहे. तुमच्या स्ट्रॅटेजीज खरंच काम करतात. मनापासून आभार! 🛍️🙌</p>
+                    <span
+                        style="font-size: 0.65rem; color: #999; display: block; text-align: right; margin-top: 3px;">11:50
+                        AM ✓✓</span>
+                </div>
+                <div style="font-size: 0.75rem; color: #075e54; font-weight: 700; margin-left: 8px;">— प्रकाश देशपांडे
+                    (सातारा)</div>
+            </div>
+        </div>
+
+
+
+        <p style="font-size: 0.8rem; opacity: 0.5; margin-top: 15px;">⬅️ उजवीकडे स्क्रोल करा ➡️</p>
+    </section>
+
+    <section id="pricing" class="section reveal">
+        <h2 style="font-size: 2.5rem;">आजची खास ऑफर!</h2>
+        <div class="order-summary">
+            <div
+                style="background: var(--primary); color: white; display: inline-block; padding: 4px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; margin-bottom: 20px;">
+                LIVE OFFER</div>
+            <div class="summary-row"><span>डिजिटल मार्केटिंग मास्टरी (ई-बुक)</span><span>₹399</span></div>
+            <div class="summary-row" style="color: var(--success);"><span>बोनस १: कंटेंट प्लॅनर</span><span>FREE</span>
+            </div>
+            <div class="summary-row" style="color: var(--success);"><span>बोनस २: AI टूल्स गाईड</span><span>FREE</span>
+            </div>
+            <hr style="margin: 15px 0; border: none; border-top: 1px solid var(--border);">
+            <div class="summary-row" style="font-size: 1.5rem; color: var(--primary);"><span>Total
+                    Amount:</span><span>₹199</span></div>
+            <p style="color: var(--success); font-size: 0.85rem; font-weight: 700; margin: 15px 0;">✅ तुम्ही आज ₹800
+                वाचवत आहात!</p>
+
+            <div
+                style="background: rgba(230, 81, 0, 0.05); padding: 15px; border-radius: 12px; border: 1px dashed var(--primary); margin-bottom: 25px;">
+                <p style="font-size: 0.8rem; color: var(--text-muted);">🔥 <b id="live-visitors">12</b> लोक आत्ता हे पेज
+                    बघत आहेत. फक्त <b style="color: var(--accent);" id="spots-left">7</b> जागा शिल्लक!</p>
+            </div>
+
+            <div style="margin-top: 25px; display: flex; justify-content: center;">
+                <form>
+                    <script src="https://checkout.razorpay.com/v1/payment-button.js"
+                        data-payment_button_id="pl_SmSsbP49ynMx7o" async> </script>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section reveal">
+        <h2 style="font-size: 2.5rem; margin-bottom: 40px;">
+            नेहमी विचारले जाणारे प्रश्न ❓
+        </h2>
+
+        <div style="max-width: 800px; margin: 0 auto;">
+
+            <!-- FAQ 1 -->
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFaq(0)">
+                    हे ई-बुक कोणासाठी आहे? <span>+</span>
+                </button>
+
+                <div class="faq-content">
+                    <p style="padding: 20px;">
+                        हे प्रत्येक उद्योजक, फ्रीलान्सर आणि विद्यार्थ्यांसाठी आहे जे आपला व्यवसाय किंवा personal brand
+                        वाढवू इच्छितात.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFaq(1)">
+                    पेमेंट पूर्ण झाल्यानंतर काय होईल? <span>+</span>
+                </button>
+
+                <div class="faq-content">
+                    <p style="padding: 20px;">
+                        पेमेंट पूर्ण होताच तुम्हाला ई-बुक डाउनलोड लिंक WhatsApp आणि Email वर मिळेल.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFaq(2)">
+                    मला काही मदत लागली तर? <span>+</span>
+                </button>
+
+                <div class="faq-content">
+                    <p style="padding: 20px;">
+                        तुम्ही आम्हाला कधीही WhatsApp वर मेसेज करू शकता. आमची टीम तुम्हाला मदत करेल.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFaq(3)">
+                    हे ई-बुक कोणत्या भाषेत आहे? <span>+</span>
+                </button>
+
+                <div class="faq-content">
+                    <p style="padding: 20px;">
+                        हे ई-बुक पूर्णपणे सोप्या आणि समजण्यासारख्या मराठीत आहे.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFaq(4)">
+                    मला हे ई-बुक कसे मिळेल? <span>+</span>
+                </button>
+
+                <div class="faq-content">
+                    <p style="padding: 20px;">
+                        पेमेंट पूर्ण झाल्यानंतर तुम्हाला लगेच WhatsApp किंवा Email वर ई-बुक मिळेल.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFaq(5)">
+                    हे beginners साठी योग्य आहे का? <span>+</span>
+                </button>
+
+                <div class="faq-content">
+                    <p style="padding: 20px;">
+                        हो, हे ई-बुक पूर्णपणे beginners लक्षात घेऊन तयार केले आहे.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 7 -->
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFaq(6)">
+                    ई-बुक वाचण्यासाठी कोणती skill आवश्यक आहे का? <span>+</span>
+                </button>
+
+                <div class="faq-content">
+                    <p style="padding: 20px;">
+                        नाही, कोणतीही technical skill आवश्यक नाही. प्रत्येक गोष्ट step-by-step समजावली आहे.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 8 -->
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFaq(7)">
+                    मला support मिळेल का? <span>+</span>
+                </button>
+
+                <div class="faq-content">
+                    <p style="padding: 20px;">
+                        हो, खरेदी केल्यानंतर तुम्हाला WhatsApp support मिळेल.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer
+        style="background: var(--bg-card); padding: 60px 20px 100px; text-align: center; border-top: 1px solid var(--border);">
+        <h3 style="margin-bottom: 25px; color: var(--primary);">Social Media वर फॉलो करा 🚀</h3>
+
+        <div style="display: flex; justify-content: center; gap: 25px; margin-bottom: 40px;">
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/adswithvaibzz?igsh=MWVrZXRtMXQzaGt1NA==" target="_blank"
+                style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px; transition: 0.3s;">
+                <div
+                    style="width: 50px; height: 50px; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px rgba(220, 39, 67, 0.2);">
+                    <svg style="width: 28px; height: 28px; fill: white;" viewBox="0 0 24 24">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                </div>
+                <span
+                    style="font-size: 0.75rem; font-weight: 700; color: var(--text-main); opacity: 0.8;">Instagram</span>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://facebook.com/yourhandle" target="_blank"
+                style="text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px; transition: 0.3s;">
+                <div
+                    style="width: 50px; height: 50px; background: #1877F2; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px rgba(24, 119, 242, 0.2);">
+                    <svg style="width: 28px; height: 28px; fill: white;" viewBox="0 0 24 24">
+                        <path
+                            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                    </svg>
+                </div>
+                <span
+                    style="font-size: 0.75rem; font-weight: 700; color: var(--text-main); opacity: 0.8;">Facebook</span>
+            </a>
+        </div>
+
+        <p style="opacity: 0.5; font-size: 0.8rem;">&copy; 2026 Digital Marketing Masterclass. All Rights Reserved.</p>
+
+        <p style="opacity: 0.5; font-size: 0.8rem; margin-top: 5px;">💻 Web designed by Team Tech Bhavesh.</p>
+
+    </footer>
+
+    <!-- WhatsApp Chatbot -->
+    <div id="wp-chatbot">
+        <div id="wp-notify">💬 Need Help?</div>
+        <div id="wp-popup">
+            <div class="wp-header">
+                <div class="wp-avatar">👨‍💻</div>
+                <div>
+                    <h4>Digital Support</h4>
+                    <p>Online now • Replies instantly</p>
+                </div>
+                <button id="close-chat"
+                    style="background:none; border:none; color:white; cursor:pointer; position:absolute; right:15px;">✕</button>
+            </div>
+            <div class="wp-body">
+                <div class="wp-message">नमस्कार! 🙏<br>तुम्हाला ई-बुकबद्दल काही प्रश्न आहेत का? मी तुमची मदत करू शकतो 🚀
+                </div>
+                <div class="wp-quick-btns">
+                    <button onclick="sendWpMsg('Price')">💰 Price</button>
+                    <button onclick="sendWpMsg('Demo')">🎥 Demo</button>
+                    <button onclick="sendWpMsg('Support')">📞 Support</button>
+                </div>
+            </div>
+            <div class="wp-footer"><a href="https://wa.me/9356318763" target="_blank">WhatsApp वर चॅट करा 💬</a></div>
+        </div>
+        <div id="wp-button">
+            <div class="wp-pulse"></div>
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+        </div>
+    </div>
+
+    <!-- Modals -->
+
+
+    <div id="exitModal" class="modal">
+        <div class="modal-content">
+            <span onclick="closeExit()"
+                style="position:absolute; top:10px; right:20px; font-size:2rem; cursor:pointer;">&times;</span>
+            <div style="font-size: 4rem; margin-top: 20px;">🎁</div>
+            <h2 style="margin: 20px 0;">थांबा! एक खास ऑफर...</h2>
+            <p>तुम्ही आजच खरेदी केली तर तुम्हाला 'सोशल मीडिया चेकलिस्ट' मोफत मिळेल.</p>
+            <button onclick="window.location.href='#pricing'; closeExit();" class="btn btn-primary"
+                style="width: 100%; margin-top: 20px; justify-content: center;">🚀 आत्ताच खरेदी करा</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">
+        <div
+            style="background: var(--primary); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            🛒</div>
+        <div id="toast-text">अमित (पुणे) ने खरेदी केले!</div>
+    </div>
+
+    <div class="mobile-nav">
+        <a href="#" style="text-decoration: none; color: var(--text-main);">🏠 Home</a>
+        <a href="https://rzp.io/rzp/addssutra"
+            style="text-decoration: none; color: var(--primary); font-weight: 800;">💰 Buy Now</a>
+        <a href="https://wa.me/9356318763" style="text-decoration: none; color: #25d366;">💬 Support</a>
+    </div>
+
+    <script>
+        // Multi-Voice Note Player Logic
+        document.querySelectorAll('.voice-btn').forEach(btn => {
+            let audio = null;
+            btn.onclick = () => {
+                if (!audio) {
+                    audio = new Audio(btn.getAttribute('data-audio'));
+                    audio.ontimeupdate = () => {
+                        const row = btn.closest('.review-card');
+                        const percent = (audio.currentTime / audio.duration) * 100;
+                        row.querySelector('.progress').style.width = percent + '%';
+                        const mins = Math.floor(audio.currentTime / 60);
+                        const secs = Math.floor(audio.currentTime % 60);
+                        row.querySelector('.v-time').innerText = `${mins}:${String(secs).padStart(2, '0')}`;
+                    };
+                    audio.onended = () => {
+                        btn.innerText = '▶';
+                        btn.closest('.review-card').querySelector('.progress').style.width = '0%';
+                    };
+                }
+
+                if (audio.paused) {
+                    audio.play();
+                    btn.innerText = '⏸';
+                } else {
+                    audio.pause();
+                    btn.innerText = '▶';
+                }
+            };
+        });
+
+        // Automatic Slider Scroll Logic
+        const sliders = document.querySelectorAll('.slider-wrapper');
+        sliders.forEach(slider => {
+            let isPaused = false;
+            slider.onmouseenter = () => isPaused = true;
+            slider.onmouseleave = () => isPaused = false;
+            slider.ontouchstart = () => isPaused = true;
+            slider.ontouchend = () => isPaused = false;
+
+            setInterval(() => {
+                if (!isPaused) {
+                    if (slider.scrollLeft + slider.offsetWidth >= slider.scrollWidth) {
+                        slider.scrollTo({ left: 0, behavior: 'smooth' });
+                    } else {
+                        slider.scrollBy({ left: 320, behavior: 'smooth' });
+                    }
+                }
+            }, 5000); // Scrolls every 5 seconds
+        });
+
+        // WhatsApp Logic
+        const wpBtn = document.getElementById("wp-button");
+        const wpPopup = document.getElementById("wp-popup");
+        const closeChat = document.getElementById("close-chat");
+        if (wpBtn) wpBtn.onclick = () => wpPopup.classList.toggle("active");
+        if (closeChat) closeChat.onclick = () => wpPopup.classList.remove("active");
+        function sendWpMsg(type) {
+            let msg = "नमस्कार, मला ebook बद्दल माहिती हवी आहे.";
+            if (type === 'Price') msg = "नमस्कार, मला ebook ची price माहिती हवी आहे.";
+            if (type === 'Demo') msg = "नमस्कार, मला ebook demo पाहायचा आहे.";
+            if (type === 'Support') msg = "नमस्कार, मला support हवा आहे.";
+            window.open(`https://wa.me/9356318763?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+        setTimeout(() => wpPopup.classList.add("active"), 4000);
+
+        // UI Logic
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        }
+
+        window.onscroll = () => {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById("scroll-progress").style.width = (winScroll / height) * 100 + "%";
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function toggleFaq(i) {
+            const contents = document.querySelectorAll('.faq-content');
+            contents[i].style.maxHeight = contents[i].style.maxHeight === '0px' || !contents[i].style.maxHeight ? contents[i].scrollHeight + "px" : "0px";
+        }
+
+
+        function closeExit() { document.getElementById('exitModal').style.display = 'none'; }
+
+        let exitShown = false;
+        document.addEventListener("mouseleave", (e) => {
+            if (e.clientY < 0 && !exitShown) {
+                document.getElementById('exitModal').style.display = 'flex';
+                exitShown = true;
+            }
+        });
+
+        // Notifications
+        const names = ["अमित", "प्रिया", "राहुल", "समीक्षा", "निलेश", "पूजा", "राजेश", "स्नेहल", "किरण", "दिपक", "गणेश", "स्वानंद", "आश्विनी", "योगेश", "सायली", "अक्षय", "तृप्ती", "सौरभ", "प्रतीक्षा", "मनोज", "निकिता"];
+        setInterval(() => {
+            const name = names[Math.floor(Math.random() * names.length)];
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerHTML = `<b>${name}</b> ने आत्ताच खरेदी केले! 🚀`;
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 4000);
+        }, 15000);
+
+        // Timer & Live Data
+        let time = 600;
+        setInterval(() => {
+            const m = Math.floor(time / 60);
+            const s = time % 60;
+            document.getElementById('timer').innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            if (time > 0) time--;
+        }, 1000);
+
+        setInterval(() => {
+            document.getElementById('live-visitors').innerText = Math.floor(Math.random() * 8) + 8;
+        }, 5000);
+
+        let spots = 7;
+        const spotInt = setInterval(() => {
+            if (spots > 2) { spots--; document.getElementById('spots-left').innerText = spots; }
+            else clearInterval(spotInt);
+        }, 45000);
+    </script>
+</body>
+
+</html>
